@@ -1,0 +1,26 @@
+{
+  "name": "ralphy-monitor",
+  "version": "1.0.0",
+  "module": "monitor.ts",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "ralphy-monitor": "./monitor.ts"
+  },
+  "scripts": {
+    "start": "bun monitor.ts"
+  },
+  "devDependencies": {
+    "@types/blessed": "^0.1.27",
+    "@types/bun": "latest",
+    "@types/node": "^25.0.10"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "blessed": "^0.1.81",
+    "chokidar": "^5.0.0",
+    "simple-git": "^3.30.0"
+  }
+}
