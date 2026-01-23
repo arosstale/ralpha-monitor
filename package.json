@@ -1,26 +1,84 @@
 {
   "name": "ralphy-monitor",
   "version": "1.0.0",
-  "module": "monitor.ts",
+  "description": "Standalone real-time TUI dashboard for monitoring Ralphy autonomous coding runs with embedded SSE server",
+  "module": "monitor.tsx",
   "type": "module",
-  "private": true,
+  "private": false,
   "bin": {
-    "ralphy-monitor": "./monitor.ts"
+    "ralphy-monitor": "./monitor.tsx"
   },
+  "files": [
+    "monitor.tsx",
+    "src/**/*.ts",
+    "types.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "start": "bun monitor.ts"
+    "start": "bun monitor.tsx",
+    "init": "bun monitor.tsx init",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "test:server": "bun test-server.ts",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "bun run type-check",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md}\""
   },
+  "keywords": [
+    "ralphy",
+    "monitor",
+    "tui",
+    "dashboard",
+    "autonomous-coding",
+    "progress-tracking",
+    "opencode",
+    "sse",
+    "real-time",
+    "embedded-server"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ralphy-monitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/ralphy-monitor/issues"
+  },
+  "homepage": "https://github.com/yourusername/ralphy-monitor#readme",
   "devDependencies": {
     "@types/blessed": "^0.1.27",
     "@types/bun": "latest",
-    "@types/node": "^25.0.10"
+    "@types/ink": "^2.0.3",
+    "@types/node": "^25.0.10",
+    "@types/react": "^19.2.9",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
   },
   "peerDependencies": {
     "typescript": "^5"
   },
   "dependencies": {
-    "blessed": "^0.1.81",
+    "chalk": "^5.6.2",
     "chokidar": "^5.0.0",
+    "date-fns": "^4.1.0",
+    "ink": "^6.6.0",
+    "ink-big-text": "^2.0.0",
+    "ink-gradient": "^3.0.0",
+    "ink-spinner": "^5.0.0",
+    "ink-table": "^3.1.0",
+    "ink-text-input": "^6.0.0",
+    "react": "^19.2.3",
     "simple-git": "^3.30.0"
+  },
+  "engines": {
+    "bun": ">=1.0.0",
+    "node": ">=18.0.0"
   }
 }
